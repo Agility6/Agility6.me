@@ -17,7 +17,13 @@ const profile = {
 }
 ---
 
-<IndexLayout title={themeConfig.site.title} description={themeConfig.site.description} showHeader={false} width="84rem" centered={false}>
+<IndexLayout
+  title={themeConfig.site.title}
+  description={themeConfig.site.description}
+  showHeader={false}
+  width="84rem"
+  centered={false}
+>
   <div class="home-shell">
     <nav class="home-nav" aria-label="Homepage sections">
       <ul>
@@ -55,11 +61,9 @@ const profile = {
           This is a principle I believe in
           <em>{profile.principle}</em>
         </p>
+        <p>Software Engineer</p>
         <p>
-          Software Engineer
-        </p>
-        <p>
-          Email: 
+          Email:
           <a href="mailto:agility1013@gmail.com"> agility1013@gmail.com</a>.
         </p>
       </section>
@@ -102,9 +106,9 @@ const profile = {
   }
 
   .home-nav a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: var(--font-size-s);
     line-height: 1.7;
   }
 
@@ -143,13 +147,13 @@ const profile = {
     align-items: center;
     gap: 0.45rem;
     flex-wrap: wrap;
-    color: var(--text-secondary);
-    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-size: var(--font-size-s);
     line-height: 1.7;
   }
 
   .home-socials a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-decoration: none;
   }
 
@@ -177,8 +181,9 @@ const profile = {
   .section-label {
     margin: 0 0 1rem;
     color: var(--text-primary);
-    font-size: 0.95rem;
-    letter-spacing: 0.14em;
+    font-size: var(--font-size-s);
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
@@ -194,8 +199,9 @@ const profile = {
 
   .about-section p:not(.section-label) {
     margin: 0 0 0.95rem;
-    font-size: 0.9375rem;
-    line-height: 1.78;
+    font-size: var(--font-size-reading);
+    line-height: 1.7;
+    text-wrap: pretty;
     color: color-mix(in srgb, var(--text-primary) 94%, black 6%);
   }
 
@@ -237,6 +243,7 @@ const profile = {
     }
 
     .home-main {
+      width: 100%;
       max-width: none;
       padding-left: 0;
     }

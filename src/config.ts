@@ -29,7 +29,7 @@ export const themeConfig: ThemeConfig = {
 
   // POST SETTINGS ///////////////////////////////////////////////////////////////////////////////////////
   post: {
-    contentWidth: '44rem', // Content width for post pages
+    contentWidth: '40em', // About 40 full-width characters at the article's font size
     mediaBleed: '4rem', // Let post images breathe a bit on desktop
     readingTime: false, // Show reading time in posts
     toc: true, // Show table of contents (when there is enough page width)

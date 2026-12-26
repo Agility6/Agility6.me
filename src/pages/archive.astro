@@ -13,7 +13,13 @@ const socials = [
 ]
 ---
 
-<IndexLayout title={`Archive · ${themeConfig.site.title}`} description={themeConfig.site.description} showHeader={false} width="84rem" centered={false}>
+<IndexLayout
+  title={`Archive · ${themeConfig.site.title}`}
+  description={themeConfig.site.description}
+  showHeader={false}
+  width="84rem"
+  centered={false}
+>
   <div class="archive-shell">
     <nav class="archive-nav" aria-label="Site sections">
       <ul>
@@ -80,9 +86,9 @@ const socials = [
   }
 
   .archive-nav a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: var(--font-size-s);
     line-height: 1.7;
   }
 
@@ -122,13 +128,13 @@ const socials = [
     align-items: center;
     gap: 0.45rem;
     flex-wrap: wrap;
-    color: var(--text-secondary);
-    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-size: var(--font-size-s);
     line-height: 1.7;
   }
 
   .archive-socials a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-decoration: none;
   }
 
@@ -169,6 +175,7 @@ const socials = [
     }
 
     .archive-main {
+      width: 100%;
       max-width: none;
       padding-left: 0;
     }

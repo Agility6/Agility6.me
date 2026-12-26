@@ -9,6 +9,14 @@
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Match Inter's line breaks in long titles while the font is loading. */
+@font-face {
+  font-family: 'Inter Title Fallback';
+  font-weight: 600;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 98%;
+}
+
 @font-face {
   font-family: 'Besley';
   font-style: italic;

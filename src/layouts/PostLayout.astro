@@ -124,9 +124,9 @@ const postWidth = themeConfig.post.contentWidth || themeConfig.general.contentWi
   }
 
   .post-nav a {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: var(--font-size-s);
     line-height: 1.7;
   }
 
@@ -179,16 +179,13 @@ const postWidth = themeConfig.post.contentWidth || themeConfig.general.contentWi
     }
 
     .post-main {
+      width: 100%;
       max-width: none;
       padding-left: 0;
     }
 
     .post-main::before {
       display: none;
-    }
-
-    .post-main .prose {
-      max-width: none;
     }
   }
 </style>

@@ -16,16 +16,24 @@ const groupedPosts = Object.entries(
     acc[category].push(post)
     return acc
   }, {})
-)
-  .sort(([left], [right]) => {
-    const leftIndex = categoryOrder.indexOf(left)
-    const rightIndex = categoryOrder.indexOf(right)
-    return (leftIndex === -1 ? Number.MAX_SAFE_INTEGER : leftIndex) - (rightIndex === -1 ? Number.MAX_SAFE_INTEGER : rightIndex)
-  })
+).sort(([left], [right]) => {
+  const leftIndex = categoryOrder.indexOf(left)
+  const rightIndex = categoryOrder.indexOf(right)
+  return (
+    (leftIndex === -1 ? Number.MAX_SAFE_INTEGER : leftIndex) -
+    (rightIndex === -1 ? Number.MAX_SAFE_INTEGER : rightIndex)
+  )
+})
 ---
 
 <div class:list={['post-directory', { 'without-title': !showTitle }]}>
-  {showTitle && <h2 class="directory-title" id="archive-title">Archive</h2>}
+  {
+    showTitle && (
+      <h2 class="directory-title" id="archive-title">
+        Archive
+      </h2>
+    )
+  }
   {
     groupedPosts.map(([category, categoryPosts]) => (
       <section class="category-group" id={`category-${category.toLowerCase().replace(/\s+/g, '-')}`}>
@@ -79,11 +87,11 @@ const groupedPosts = Object.entries(
   .category-head {
     margin: 0;
     font-family: var(--sans);
-    font-size: 0.8rem;
+    font-size: var(--font-size-s);
     letter-spacing: 0.08em;
     font-weight: 600;
     text-transform: uppercase;
-    color: var(--text-secondary);
+    color: var(--text-muted);
   }
 
   ul {
@@ -117,32 +125,26 @@ const groupedPosts = Object.entries(
   .title {
     margin: 0;
     min-width: 0;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    letter-spacing: 0;
+    font-size: var(--font-size-m);
+    line-height: 1.55;
+    letter-spacing: normal;
     text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
 
   .date {
-    margin: 0;
-    color: var(--text-secondary);
-    letter-spacing: 0.02em;
     white-space: nowrap;
-    font-size: 0.72rem;
-    text-align: left;
   }
 
   @media (max-width: 720px) {
     .post-item {
-      grid-template-columns: 1fr;
-      gap: 0.35rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
     }
 
     .title {
-      font-size: 0.98rem;
+      font-size: var(--font-size-reading);
     }
   }
 </style>
