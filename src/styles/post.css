@@ -5,7 +5,6 @@
 }
 
 .prose {
-  --paragraph-gap: 1.15em;
   font-size: var(--font-size-reading);
   line-height: 1.8;
   letter-spacing: normal;
@@ -13,10 +12,24 @@
   margin-bottom: 8rem;
 }
 
+.prose .content {
+  --paragraph-gap: 1.125em;
+  line-height: 1.9;
+  color: color-mix(in srgb, var(--text-primary) 94%, transparent);
+}
+
+.dark .prose .content {
+  color: color-mix(in srgb, var(--text-primary) 91%, transparent);
+}
+
 @media (max-width: 720px) {
   .prose {
-    --paragraph-gap: 1em;
     line-height: 1.75;
+  }
+
+  .prose .content {
+    --paragraph-gap: 1em;
+    line-height: 1.82;
   }
 }
 
@@ -33,33 +46,76 @@
 }
 
 .prose :is(h1, h2, h3, h4, h5, h6) {
+  --font-weight-bold: 600;
+  color: var(--text-primary);
   font-size: 1em;
-  font-weight: 600;
-  line-height: 1.45;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
   text-wrap: balance;
-  margin: 1.5em 0 0.5em;
+  margin: 2em 0 0.75em;
 }
 
-.prose .content :is(h1, h2) {
-  font-size: 1.3125em;
-  margin-top: 2.1em;
+.prose .content h1 {
+  font-size: 1.75em;
+}
+
+.prose h2 {
+  font-size: 1.625em;
+  margin: 2.25em 0 0.8em;
 }
 
 .prose h3 {
+  font-size: 1.4375em;
+  margin-top: 2.45em;
+}
+
+.prose h4 {
   font-size: 1.125em;
-  margin-top: 1.9em;
+  margin: 1.85em 0 0.62em;
+}
+
+.prose h5 {
+  font-size: 1.0625em;
 }
 
 .prose :is(h5, h6) {
-  font-weight: var(--font-weight-bold);
-  margin-top: 1.25em;
-  margin-bottom: 0.25em;
+  margin-top: 1.5em;
 }
 
-/* Keep the next block close to its heading, even for consecutive subheadings. */
-.prose .content > :first-child,
-.prose .content :is(h1, h2, h3, h4, h5, h6) + * {
-  margin-top: 0;
+@media (max-width: 720px) {
+  .prose .content h1 {
+    font-size: 1.625em;
+  }
+
+  .prose h2 {
+    font-size: 1.5em;
+  }
+
+  .prose h3 {
+    font-size: 1.375em;
+    margin-top: 2em;
+  }
+
+  .prose h4 {
+    margin-top: 1.65em;
+  }
+}
+
+/* Keep explanations, lists and code samples together in technical posts. */
+.prose .content[data-category='Tech'] {
+  --paragraph-gap: 1em;
+  --list-item-gap: 0.2em;
+  --code-block-gap: 1.25em;
+  line-height: 1.72;
+}
+
+.prose [data-category='Tech'] h3 {
+  font-size: 1.3125em;
+  margin: 2em 0 0.875em;
+}
+
+.prose [data-category='Tech'] h4 {
+  margin: 1.6em 0 0.5em;
 }
 
 /* Bold text */
@@ -92,6 +148,16 @@
 .prose p {
   margin: var(--paragraph-gap) 0;
   text-wrap: pretty;
+}
+
+/* A bold lead-in belongs with the following paragraph or list. */
+.prose p[data-standalone-strong] {
+  line-height: 1.5;
+  margin: 1.6em 0 0.375em;
+}
+
+.prose p[data-standalone-strong] + :is(p, ul, ol) {
+  margin-top: 0;
 }
 
 /* Tables */
@@ -139,6 +205,23 @@
   margin: 2em 0;
 }
 
+/* Give the whole figure the same spacing as an uncaptioned image. */
+.prose .content > :is(img, figure) {
+  margin: 2em 0 1.65em;
+}
+
+.prose .content > :is(p, ul, ol):has(+ :is(img, figure)) {
+  margin-bottom: 0;
+}
+
+.prose .content > :where(p, ul, ol) + :is(img, figure) {
+  margin-top: 0.875em;
+}
+
+.prose [data-category='Tech'] > :is(img, figure) {
+  margin: 1em 0 1.125em;
+}
+
 .img-placeholder {
   background: var(--code-bg);
   display: block;
@@ -165,7 +248,7 @@
 }
 
 .prose figure img {
-  margin-bottom: 1em;
+  margin: 0 0 1em;
 }
 
 .prose figure figcaption {
@@ -177,6 +260,10 @@
 .prose p > img {
   position: relative;
   margin-bottom: 2em;
+}
+
+.prose p > img:first-child {
+  margin-top: 0;
 }
 
 .prose p > img::after {
@@ -196,7 +283,6 @@
   text-align: center;
   color: var(--text-secondary);
   font-size: var(--font-size-s);
-  margin-bottom: 2em;
 }
 
 /* Inline code */
@@ -221,9 +307,9 @@
 /* Blockquotes */
 .prose blockquote {
   border-left: 2px solid var(--border);
-  margin: var(--paragraph-gap) 0;
-  padding-left: 1em;
-  color: color-mix(in srgb, var(--text-primary) 82%, transparent);
+  margin: 1.6em 0;
+  padding-inline-start: 1.1em;
+  color: color-mix(in srgb, var(--text-primary) 78%, transparent);
   text-align: left;
 }
 
@@ -247,13 +333,21 @@
   list-style-type: disc;
 }
 
+.prose .content > p:not([data-standalone-strong]):has(+ ul) {
+  margin-bottom: 0.5em;
+}
+
+.prose .content > p + ul {
+  margin-top: 0;
+}
+
 .prose .content li::marker {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .prose .content li + li {
-  margin-top: 0.35em;
+  margin-top: var(--list-item-gap, 0.35em);
 }
 
 .prose .content li > :is(p, ul, ol) {
@@ -440,12 +534,25 @@
 }
 
 /* Code blocks */
+.prose :is(pre, .copy-code-wrapper) {
+  margin: var(--code-block-gap, 2em) 0;
+}
+
+.prose .copy-code-wrapper > pre {
+  margin: 0;
+}
+
 .prose pre {
   background-color: var(--astro-code-background);
   border-radius: 8px;
   padding: 1.25em 1.5em;
-  margin: 2em 0;
   overflow-x: auto;
+}
+
+/* Let headings set the gap to the next block, including images and code. */
+.prose .content > :first-child,
+.prose .content :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0;
 }
 
 @media (max-width: 768px) {
